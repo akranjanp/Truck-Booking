@@ -68,6 +68,8 @@ export function getSocket(): Socket {
   socketSingleton = io(url, {
     transports: ['websocket', 'polling'],
     autoConnect: true,
+    reconnectionAttempts: 3,
+    reconnectionDelay: 3000,
   });
   return socketSingleton;
 }

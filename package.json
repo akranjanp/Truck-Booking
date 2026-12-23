@@ -1,0 +1,10 @@
+{
+  "name": "truckbharat-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TruckBharat Indian Truck Booking Marketplace (Unified runner for Enhance / Node.js hosting)",
+  "scripts": {
+    "build": "node start-enhance.mjs --build-only",
+    "start": "node start-enhance.mjs"
+  }
+}
