@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #ea580c;
+  --brand-navy: #0b1528;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom crisp scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Leaflet map container fix */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+/* Print optimization for Digital LR / Bilty & GST Invoice */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-doc,
+  .printable-doc * {
+    visibility: visible;
+  }
+  .printable-doc {
+    position: fixed;
+    inset: 0;
+    background: #fff !important;
+    padding: 24px !important;
+    z-index: 9999;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

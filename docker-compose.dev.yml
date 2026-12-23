@@ -1,0 +1,15 @@
+services:
+  backend:
+    environment:
+      NODE_ENV: development
+      DEMO_OTP_ENABLED: "true"
+    ports:
+      - "5000:5000"
+
+  frontend:
+    ports:
+      - "3000:3000"
+
+  postgres:
+    ports:
+      - "5432:5432"
