@@ -25,8 +25,8 @@ A complete, production-ready **Indian Truck Booking Marketplace** modeled on **P
 ## Quick Start — Option 1: Docker (Live VPS / Production)
 
 ```bash
-git clone https://github.com/<your-username>/truckbharat-marketplace.git
-cd truckbharat-marketplace
+git clone https://github.com/akranjanp/Truck-Booking.git
+cd Truck-Booking
 cp .env.example .env
 # Edit .env and set strong JWT_SECRET and POSTGRES_PASSWORD
 docker compose up -d --build

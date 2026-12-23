@@ -43,8 +43,21 @@ export async function getDb(): Promise<DbAdapter> {
       idleTimeoutMillis: 30000,
     });
 
-    // Verify connection
-    await pool.query('SELECT 1');
+    // Verify connection with retry (handles slow container boot / PG init)
+    let connected = false;
+    let lastErr: unknown;
+    for (let attempt = 1; attempt <= 10; attempt++) {
+      try {
+        await pool.query('SELECT 1');
+        connected = true;
+        break;
+      } catch (err) {
+        lastErr = err;
+        console.warn(`[DB] Waiting for PostgreSQL (attempt ${attempt}/10)...`);
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+    }
+    if (!connected) throw lastErr;
     console.log('[DB] Connected to PostgreSQL');
 
     dbInstance = {
