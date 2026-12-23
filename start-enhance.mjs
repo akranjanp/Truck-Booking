@@ -40,7 +40,9 @@ function runCmd(cmd, args, cwd, extraEnv = {}) {
     },
   });
   if (res.status !== 0) {
-    throw new Error(`Command failed (${res.status}): ${cmd} ${args.join(' ')} in ${cwd}`);
+    throw new Error(
+      `Command failed (status=${res.status}, signal=${res.signal || 'none'}, error=${res.error?.message || 'none'}): ${cmd} ${args.join(' ')} in ${cwd}`
+    );
   }
 }
 
@@ -63,10 +65,12 @@ function ensureBuilt() {
   if (!fs.existsSync(standaloneServer)) {
     runCmd('npm', ['run', 'build'], frontendDir, {
       NEXT_TELEMETRY_DISABLED: '1',
+      NODE_OPTIONS: process.env.NODE_OPTIONS || '--max-old-space-size=768',
       NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || '/api/v1',
       NEXT_PUBLIC_SOCKET_URL: process.env.NEXT_PUBLIC_SOCKET_URL || '',
       INTERNAL_API_URL,
     });
+    log('Frontend production build finished!');
   }
 
   // Copy static assets into standalone bundle (required by Next.js output: 'standalone')
